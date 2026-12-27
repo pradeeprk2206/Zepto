@@ -83,6 +83,10 @@ st.markdown(
     border: 1px solid #EAE3F5;
     border-radius: 16px;
     padding: 14px 16px;
+    min-height: 118px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
     box-shadow: 0 2px 8px rgba(59, 0, 106, 0.04);
   }
   .kpi-label { font-size: 12px; font-weight: 600; color: #5E5273; }
@@ -197,57 +201,126 @@ def kpi_html(label: str, val: str, sub: str) -> str:
     """
 
 
+INDIA_OUTLINE_LON = [
+    74.5, 76.2, 77.8, 79.5, 78.9, 79.1, 81.0, 80.2, 81.5, 83.5,
+    85.8, 88.1, 88.2, 88.9, 89.8, 91.6, 92.8, 94.8, 96.5, 97.4,
+    96.2, 95.2, 94.5, 93.4, 92.8, 92.3, 91.3, 91.8, 90.0, 89.8,
+    88.6, 88.9, 87.5, 86.8, 85.6, 84.4, 83.3, 82.2, 80.8, 80.1,
+    80.3, 79.8, 79.9, 78.9, 78.1, 77.55, 76.8, 76.2, 75.4, 74.8,
+    74.1, 73.7, 73.3, 72.85, 72.7, 72.6, 71.6, 70.2, 69.0, 69.8,
+    68.5, 69.5, 71.1, 70.6, 69.8, 70.8, 72.6, 73.8, 74.6, 75.2,
+    74.1, 73.8, 74.3, 74.5,
+]
+INDIA_OUTLINE_LAT = [
+    37.0, 36.8, 35.6, 34.4, 32.8, 31.2, 30.2, 28.9, 28.0, 27.5,
+    26.8, 26.7, 27.9, 27.2, 26.8, 26.9, 27.6, 28.8, 29.2, 28.1,
+    27.0, 25.8, 24.5, 23.0, 22.0, 23.7, 23.9, 25.1, 25.2, 26.1,
+    25.2, 22.0, 21.5, 20.6, 19.8, 18.8, 17.7, 16.6, 15.8, 14.2,
+    13.0, 11.4, 10.2, 9.2, 8.7, 8.08, 8.7, 9.9, 11.8, 13.0,
+    14.8, 15.6, 17.0, 19.0, 20.4, 21.6, 20.8, 21.0, 22.3, 22.9,
+    23.6, 24.3, 24.6, 25.8, 26.8, 27.9, 28.9, 30.2, 31.3, 32.3,
+    33.2, 34.4, 35.8, 37.0,
+]
+
+LABEL_POS = {
+    "Gurugram": "top right",
+    "Mumbai": "middle left",
+    "Hyderabad": "middle right",
+    "Bengaluru": "bottom right",
+}
+
+
 def render_india_map(city_rows: list[dict], mode: str = "profitability"):
-    rows = []
+    fig = go.Figure()
+    # India silhouette
+    fig.add_trace(
+        go.Scatter(
+            x=INDIA_OUTLINE_LON,
+            y=INDIA_OUTLINE_LAT,
+            mode="lines",
+            fill="toself",
+            fillcolor="#FFFFFF",
+            line=dict(color="#9F7AEA", width=2),
+            hoverinfo="skip",
+            showlegend=False,
+        )
+    )
+
+    # Network connectors between hubs
+    hub_pts = [CITY_GEO["Gurugram"], CITY_GEO["Mumbai"], CITY_GEO["Hyderabad"], CITY_GEO["Bengaluru"], CITY_GEO["Gurugram"]]
+    fig.add_trace(
+        go.Scatter(
+            x=[p["lon"] for p in hub_pts],
+            y=[p["lat"] for p in hub_pts],
+            mode="lines",
+            line=dict(color="#DFD1F4", width=1.2, dash="dot"),
+            hoverinfo="skip",
+            showlegend=False,
+        )
+    )
+
+    max_orders = max(
+        [int(r.get("night_orders") or r.get("orders") or r.get("four_week_total") or 1) for r in city_rows] + [1]
+    )
+
+    buckets = {"Heavy Loss (<-₹15)": [], "Near Break-Even": [], "Profitable": [], "Forecast Hub": []}
     for r in city_rows:
         c = r["city"]
         geo = CITY_GEO.get(c)
         if not geo:
             continue
-        orders_v = r.get("night_orders") or r.get("orders") or r.get("four_week_total") or 0
-        cm_v = r.get("night_cm_per_order", r.get("cm_per_order", 0))
-        status = "Near Break-Even" if -15 < cm_v < 0 else ("Profitable" if cm_v >= 0 else "Heavy Loss")
-        rows.append(
-            {
-                "City": c,
-                "lat": geo["lat"],
-                "lon": geo["lon"],
-                "Orders": int(orders_v),
-                "CM_per_Order": round(float(cm_v), 2),
-                "Status": status if mode == "profitability" else "4W Forecast",
-                "Total_CM": r.get("total_cm", r.get("night_total_cm", 0)),
-            }
+        orders_v = int(r.get("night_orders") or r.get("orders") or r.get("four_week_total") or 0)
+        cm_v = float(r.get("night_cm_per_order", r.get("cm_per_order", 0)))
+        if mode == "forecast":
+            cat = "Forecast Hub"
+        elif cm_v >= 0:
+            cat = "Profitable"
+        elif cm_v > -15:
+            cat = "Near Break-Even"
+        else:
+            cat = "Heavy Loss (<-₹15)"
+        buckets[cat].append((c, geo["lat"], geo["lon"], orders_v, cm_v))
+
+    palette = {
+        "Heavy Loss (<-₹15)": "#FF3269",
+        "Near Break-Even": "#F59E0B",
+        "Profitable": "#00B259",
+        "Forecast Hub": "#5B0099",
+    }
+
+    for cat, items in buckets.items():
+        if not items:
+            continue
+        sizes = [18 + (it[3] / max_orders) * 20 for it in items]
+        fig.add_trace(
+            go.Scatter(
+                x=[it[2] for it in items],
+                y=[it[1] for it in items],
+                mode="markers+text",
+                name=cat,
+                text=[f"<b>{it[0]}</b><br>₹{it[4]:.2f}/ord" for it in items],
+                textposition=[LABEL_POS.get(it[0], "top center") for it in items],
+                textfont=dict(size=11, color="#1A0B2E"),
+                marker=dict(
+                    size=sizes,
+                    color=palette[cat],
+                    opacity=0.92,
+                    line=dict(color="#FFFFFF", width=2.5),
+                ),
+                customdata=[[it[0], it[3], it[4]] for it in items],
+                hovertemplate="<b>%{customdata[0]}</b><br>Night Orders: %{customdata[1]:,}<br>Margin/Order: ₹%{customdata[2]:.2f}<extra></extra>",
+            )
         )
-    df_map = pd.DataFrame(rows)
-    if df_map.empty:
-        return
-    color_map = {"Heavy Loss": "#FF3269", "Near Break-Even": "#F59E0B", "Profitable": "#00B259", "4W Forecast": "#5B0099"}
-    fig = px.scatter_geo(
-        df_map,
-        lat="lat",
-        lon="lon",
-        size="Orders",
-        color="Status",
-        color_discrete_map=color_map,
-        hover_name="City",
-        hover_data={"Orders": ":,", "CM_per_Order": ":.2f", "lat": False, "lon": False},
-        text="City",
-        size_max=34,
+
+    fig.update_layout(
+        height=410,
+        margin=dict(l=10, r=10, t=12, b=10),
+        paper_bgcolor="#FAF7FF",
+        plot_bgcolor="#FAF7FF",
+        xaxis=dict(range=[66.5, 98.5], showgrid=False, zeroline=False, showticklabels=False),
+        yaxis=dict(range=[6.5, 38.0], showgrid=False, zeroline=False, showticklabels=False, scaleanchor="x", scaleratio=1.08),
+        legend=dict(orientation="h", yanchor="bottom", y=1.01, xanchor="left", x=0),
     )
-    fig.update_geos(
-        scope="asia",
-        center={"lat": 21.5, "lon": 78.5},
-        projection_scale=4.3,
-        showland=True,
-        landcolor="#FFFFFF",
-        showocean=True,
-        oceancolor="#F3ECFC",
-        showcountries=True,
-        countrycolor="#B49AD8",
-        bgcolor="#FAF7FF",
-    )
-    fig.update_traces(textposition="top center", textfont=dict(size=12, color="#1A0B2E"))
-    fig.update_layout(height=390, margin=dict(l=0, r=0, t=10, b=0), paper_bgcolor="#FFFFFF")
     st.plotly_chart(fig, use_container_width=True)
 
 
@@ -346,9 +419,10 @@ if page == "Home Overview":
             x="week",
             y=["day_orders", "night_orders"],
             title="Weekly Orders Trend (Day vs Night Owl)",
+            labels={"week": "Week", "value": "Orders", "variable": "Order Band"},
             color_discrete_map={"day_orders": "#C9B8E8", "night_orders": "#FF3269"},
         )
-        fig_wk.update_layout(paper_bgcolor="#FFFFFF", plot_bgcolor="#FFFFFF", height=360)
+        fig_wk.update_layout(paper_bgcolor="#FFFFFF", plot_bgcolor="#FFFFFF", height=360, legend_title_text="")
         st.plotly_chart(fig_wk, use_container_width=True)
 
     with c2:
@@ -357,9 +431,10 @@ if page == "Home Overview":
             x="week",
             y=["gmv", "net_revenue"],
             title="Gross GMV vs Net Revenue (16 Weeks)",
+            labels={"week": "Week", "value": "Amount (₹)", "variable": "Metric"},
             color_discrete_map={"gmv": "#5B0099", "net_revenue": "#00B259"},
         )
-        fig_rev.update_layout(paper_bgcolor="#FFFFFF", plot_bgcolor="#FFFFFF", height=360)
+        fig_rev.update_layout(paper_bgcolor="#FFFFFF", plot_bgcolor="#FFFFFF", height=360, legend_title_text="")
         st.plotly_chart(fig_rev, use_container_width=True)
 
     c3, c4 = st.columns([1.1, 1])
@@ -374,10 +449,11 @@ if page == "Home Overview":
             y="city",
             orientation="h",
             title="Night Margin / Order by City (₹)",
+            labels={"night_cm_per_order": "Contribution Margin / Night Order (₹)", "city": "City"},
             color=df_city["night_cm_per_order"].apply(lambda x: "Positive" if x >= 0 else "Loss"),
             color_discrete_map={"Positive": "#00B259", "Loss": "#FF3269"},
         )
-        fig_cm.update_layout(paper_bgcolor="#FFFFFF", plot_bgcolor="#FFFFFF", height=390, showlegend=False)
+        fig_cm.update_layout(paper_bgcolor="#FFFFFF", plot_bgcolor="#FFFFFF", height=410, showlegend=False)
         st.plotly_chart(fig_cm, use_container_width=True)
 
 # 2. NIGHT PROFIT & LOSS (M2)
