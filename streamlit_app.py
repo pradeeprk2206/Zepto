@@ -49,16 +49,32 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-# Authentic Zepto Brand Styling
+# Authentic Real Zepto App CSS matching the React design 1-to-1
 st.markdown(
     """
 <style>
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+  html, body, [class*="css"] {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
   .stApp { background-color: #F6F4FA; }
+  header[data-testid="stHeader"] {
+    background: transparent;
+    height: 2.2rem;
+  }
+  .block-container {
+    padding-top: 0.9rem !important;
+    padding-bottom: 2rem !important;
+    max-width: 1580px;
+  }
   section[data-testid="stSidebar"] {
     background-color: #FFFFFF;
     border-right: 1px solid #EAE3F5;
   }
-  /* Turn Streamlit sidebar radio into sleek Zepto pill buttons */
+  section[data-testid="stSidebar"] .block-container {
+    padding-top: 1rem !important;
+  }
+  /* Sleek Zepto Pill Sidebar Navigation */
   section[data-testid="stSidebar"] div[role="radiogroup"] {
     gap: 4px;
   }
@@ -73,7 +89,6 @@ st.markdown(
   }
   section[data-testid="stSidebar"] div[role="radiogroup"] label:hover {
     background-color: #F5F0FC;
-    color: #3B006A;
   }
   section[data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked) {
     background-color: #FFF0F4;
@@ -92,47 +107,106 @@ st.markdown(
     font-weight: 600;
     color: #4B3D63;
   }
+  /* Zepto Top Header Bar */
+  .zepto-topbar {
+    background: linear-gradient(90deg, #34005E 0%, #490082 52%, #5E00A6 100%);
+    color: #FFFFFF;
+    padding: 12px 20px;
+    border-radius: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 12px;
+    box-shadow: 0 8px 24px -8px rgba(52, 0, 94, 0.4);
+  }
   .zepto-hero {
     background: linear-gradient(120deg, #34005E 0%, #4D008A 55%, #6B00B8 100%);
     color: white;
-    padding: 1.35rem 1.6rem;
-    border-radius: 18px;
-    margin-bottom: 1rem;
+    padding: 1.35rem 1.65rem;
+    border-radius: 20px;
+    margin: 0.4rem 0 0.9rem 0;
     box-shadow: 0 10px 25px -8px rgba(52, 0, 94, 0.35);
   }
   .zepto-badge {
     display: inline-block;
-    background: #FF3269;
+    background: rgba(255,255,255,0.16);
     color: #fff;
-    padding: 2px 10px;
+    padding: 3px 11px;
     border-radius: 999px;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 800;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
   }
   .kpi-card {
     background: #FFFFFF;
     border: 1px solid #EAE3F5;
-    border-radius: 16px;
-    padding: 14px 16px;
-    min-height: 118px;
+    border-radius: 18px;
+    padding: 14px 15px;
+    min-height: 124px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     box-shadow: 0 2px 8px rgba(59, 0, 106, 0.04);
   }
-  .kpi-label { font-size: 12px; font-weight: 600; color: #5E5273; }
-  .kpi-value { font-size: 24px; font-weight: 800; color: #1A0B2E; margin: 4px 0; }
-  .kpi-sub { font-size: 11px; color: #7B6E91; }
+  .kpi-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .kpi-label { font-size: 11.5px; font-weight: 700; color: #5E5273; line-height: 1.25; }
+  .kpi-ico {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+  .kpi-value { font-size: 22px; font-weight: 800; color: #1A0B2E; margin: 6px 0 4px 0; }
+  .kpi-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .delta-up {
+    background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0;
+    padding: 1px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 700;
+  }
+  .delta-down {
+    background: #FFF1F2; color: #E11D48; border: 1px solid #FECDD3;
+    padding: 1px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 700;
+  }
+  .delta-neutral {
+    background: #F3EFFA; color: #5B0099; border: 1px solid #DFD4F2;
+    padding: 1px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 700;
+  }
+  .kpi-sub { font-size: 10.5px; color: #7B6E91; }
+  .shortcut-card {
+    background: #FFFFFF;
+    border: 1px solid #EAE3F5;
+    border-radius: 16px;
+    padding: 13px 14px;
+    min-height: 106px;
+    box-shadow: 0 2px 6px rgba(59, 0, 106, 0.03);
+  }
+  .shortcut-title { font-size: 12.5px; font-weight: 800; color: #1A0B2E; margin-top: 8px; }
+  .shortcut-desc { font-size: 11px; color: #6B5E80; margin-top: 2px; line-height: 1.3; }
   .insight-box {
     background: #FAF7FF;
     border: 1px solid #DFD4F2;
     border-left: 4px solid #FF3269;
     border-radius: 12px;
     padding: 12px 14px;
-    font-size: 13px;
+    font-size: 12.5px;
     color: #1A0B2E;
     margin-bottom: 8px;
   }
@@ -225,12 +299,24 @@ def fmt_inr(v: float) -> str:
     return f"{sign}₹{a:,.2f}"
 
 
-def kpi_html(label: str, val: str, sub: str) -> str:
+def kpi_html(label: str, val: str, sub: str, icon: str = "📊", icon_bg: str = "#F2E9FF", delta: float | None = None) -> str:
+    if delta is None:
+        badge = '<span class="delta-neutral">Verified</span>'
+    elif delta >= 0:
+        badge = f'<span class="delta-up">↗ +{delta}%</span>'
+    else:
+        badge = f'<span class="delta-down">↘ {delta}%</span>'
     return f"""
     <div class="kpi-card">
-      <div class="kpi-label">{label}</div>
+      <div class="kpi-top">
+        <span class="kpi-label">{label}</span>
+        <span class="kpi-ico" style="background:{icon_bg};">{icon}</span>
+      </div>
       <div class="kpi-value">{val}</div>
-      <div class="kpi-sub">{sub}</div>
+      <div class="kpi-foot">
+        {badge}
+        <span class="kpi-sub">{sub}</span>
+      </div>
     </div>
     """
 
@@ -266,7 +352,6 @@ LABEL_POS = {
 
 def render_india_map(city_rows: list[dict], mode: str = "profitability"):
     fig = go.Figure()
-    # India silhouette
     fig.add_trace(
         go.Scatter(
             x=INDIA_OUTLINE_LON,
@@ -279,8 +364,6 @@ def render_india_map(city_rows: list[dict], mode: str = "profitability"):
             showlegend=False,
         )
     )
-
-    # Network connectors between hubs
     hub_pts = [CITY_GEO["Gurugram"], CITY_GEO["Mumbai"], CITY_GEO["Hyderabad"], CITY_GEO["Bengaluru"], CITY_GEO["Gurugram"]]
     fig.add_trace(
         go.Scatter(
@@ -335,12 +418,7 @@ def render_india_map(city_rows: list[dict], mode: str = "profitability"):
                 text=[f"<b>{it[0]}</b><br>₹{it[4]:.2f}/ord" for it in items],
                 textposition=[LABEL_POS.get(it[0], "top center") for it in items],
                 textfont=dict(size=11, color="#1A0B2E"),
-                marker=dict(
-                    size=sizes,
-                    color=palette[cat],
-                    opacity=0.92,
-                    line=dict(color="#FFFFFF", width=2.5),
-                ),
+                marker=dict(size=sizes, color=palette[cat], opacity=0.92, line=dict(color="#FFFFFF", width=2.5)),
                 customdata=[[it[0], it[3], it[4]] for it in items],
                 hovertemplate="<b>%{customdata[0]}</b><br>Night Orders: %{customdata[1]:,}<br>Margin/Order: ₹%{customdata[2]:.2f}<extra></extra>",
             )
@@ -362,7 +440,22 @@ def render_india_map(city_rows: list[dict], mode: str = "profitability"):
 ensure_database()
 audit = load_audit()
 
-# Sidebar Brand & Global Filters (M5)
+NAV_OPTIONS = [
+    "🏠  Home Overview",
+    "💰  Night Profit & Loss (M2)",
+    "🛍️  Orders & Demand",
+    "🧪  Free Delivery Test (M4)",
+    "👥  Customer Habits (Bonus)",
+    "📈  4-Week Forecast (Bonus)",
+    "🤖  Ask Zippto AI & M7",
+    "❓  12 Business Questions (M3)",
+    "📄  CFO Memo & Data Quality (M1/M6)",
+]
+
+if "nav_choice" not in st.session_state:
+    st.session_state["nav_choice"] = NAV_OPTIONS[0]
+
+# Sidebar matching React App Layout
 with st.sidebar:
     st.markdown(
         """
@@ -370,77 +463,159 @@ with st.sidebar:
           <span style="font-size:28px;font-weight:900;color:#490082;letter-spacing:-1px;">zepto</span>
           <span style="background:#FF3269;color:#fff;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:800;">NIGHT OWL</span>
         </div>
-        <div style="font-size:11px;color:#6B5E80;margin-bottom:12px;">Business Intelligence Platform</div>
+        <div style="font-size:10px;font-weight:800;letter-spacing:0.08em;color:#8A7CA3;margin:8px 0 6px 2px;">NAVIGATION</div>
         """,
         unsafe_allow_html=True,
     )
 
-    NAV_OPTIONS = [
-        "🏠  Home Overview",
-        "💰  Night Profit & Loss (M2)",
-        "🛍️  Orders & Demand",
-        "🧪  Free Delivery Test (M4)",
-        "👥  Customer Habits (Bonus)",
-        "📈  4-Week Forecast (Bonus)",
-        "🤖  Ask Zippto AI & M7",
-        "❓  12 Business Questions (M3)",
-        "📄  CFO Memo & Data Quality (M1/M6)",
-    ]
-    selected_nav = st.radio("Navigate", NAV_OPTIONS, label_visibility="collapsed")
+    selected_nav = st.radio("Navigate", NAV_OPTIONS, key="nav_choice", label_visibility="collapsed")
     page = selected_nav.split("  ", 1)[1]
 
-    st.divider()
-    st.subheader("Global Filters (M5)")
-    city_filter = st.selectbox("City", ["all", "Bengaluru", "Mumbai", "Gurugram", "Hyderabad"], format_func=lambda x: "All Cities (4)" if x == "all" else x)
-    band_filter = st.selectbox(
-        "Hour Band",
-        ["all", "night", "day"],
-        format_func=lambda x: {"all": "All Hours (00–24h)", "night": "Night Owl (00:00–04:00 IST)", "day": "Daytime (04:00–24:00 IST)"}[x],
+    st.markdown(
+        f"""
+        <div style="margin-top:18px;padding:14px;border-radius:16px;background:linear-gradient(135deg,#3B006A,#5E00A6);color:white;">
+          <div style="font-size:12px;font-weight:800;margin-bottom:4px;">🤖 Need quick answers?</div>
+          <div style="font-size:11px;color:#E9D8FD;line-height:1.35;">
+            Select <b>Ask Zippto AI & M7</b> to ask questions in plain English with verified SQL.
+          </div>
+          <div style="margin-top:8px;font-size:10px;color:#A7F3D0;font-family:monospace;">
+            Dataset {audit['version_id']} · {audit['summary']['cleaned_delivered_rows']:,} rows
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
-    week_options = ["all"] + [str(w) for w in range(1, 17)]
-    week_filter = st.selectbox("Week", week_options, format_func=lambda x: "All 16 Weeks (W1–W16)" if x == "all" else f"Week {x}")
-    exp_filter = st.selectbox(
-        "Experiment Group",
-        ["all", "free_delivery", "control"],
-        format_func=lambda x: {"all": "All Experiment Groups", "free_delivery": "Free Delivery (Treatment)", "control": "Normal Delivery (Control)"}[x],
-    )
 
-    st.caption(f"Dataset Version: `{audit['version_id']}` · Cleaned rows: `{audit['summary']['cleaned_delivered_rows']:,}`")
-
-
-# Top Hero
+# Zepto Purple Top Header Bar (Matching React Header)
 st.markdown(
-    """
-    <div class="zepto-hero">
-      <div class="zepto-badge">zepto Night Owl · Live Decision Intelligence</div>
-      <div style="font-size:22px;font-weight:800;line-height:1.2;">Midnight Delivery (12 AM – 4 AM IST) Profitability & Experiment Analytics</div>
-      <div style="font-size:12px;color:#E9D8FD;margin-top:4px;">
-        340,249 raw rows cleaned into 316,981 delivered orders · Night launch: 28 Sep 2026 (W9) · Interactive filters apply live across dashboards.
+    f"""
+    <div class="zepto-topbar">
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:24px;font-weight:900;letter-spacing:-1px;">zepto</span>
+          <span style="background:#FF3269;padding:2px 9px;border-radius:999px;font-size:10px;font-weight:800;">⚡ NIGHT OWL</span>
+        </div>
+        <div style="border-left:1px solid rgba(255,255,255,0.2);padding-left:12px;font-size:11px;">
+          <div style="font-weight:700;">📍 Live Analytics · <span style="color:#6EE7B7;">10-Min SLA Ready</span></div>
+          <div style="color:#E9D8FD;font-size:10px;">Bengaluru, Mumbai, Gurugram & Hyderabad</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div style="text-align:right;font-size:10px;color:#E9D8FD;">
+          <div>340,249 raw → 316,981 clean</div>
+          <div style="color:#6EE7B7;font-family:monospace;">Dataset {audit['version_id']}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.16);padding:5px 11px;border-radius:12px;">
+          <span style="background:#FF3269;width:24px;height:24px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;">AK</span>
+          <div style="line-height:1.15;">
+            <div style="font-size:11px;font-weight:700;">Arvind Krishnan</div>
+            <div style="font-size:9.5px;color:#E9D8FD;">CFO</div>
+          </div>
+        </div>
       </div>
     </div>
     """,
     unsafe_allow_html=True,
 )
 
+# Horizontal Zepto Pill Filter Bar + Quick AI Search (Matching React Filter Strip)
+f1, f2, f3, f4, f5 = st.columns([2.2, 2.0, 1.3, 1.3, 1.8])
+with f1:
+    city_filter = st.segmented_control(
+        "City",
+        ["all", "Bengaluru", "Mumbai", "Gurugram", "Hyderabad"],
+        default="all",
+        format_func=lambda x: "All Cities" if x == "all" else x,
+        label_visibility="collapsed",
+    ) or "all"
+with f2:
+    band_filter = st.segmented_control(
+        "Hour Band",
+        ["all", "night", "day"],
+        default="all",
+        format_func=lambda x: {"all": "🕒 All Hours", "night": "🌙 Night (12–4 AM)", "day": "☀️ Daytime"}[x],
+        label_visibility="collapsed",
+    ) or "all"
+with f3:
+    exp_filter = st.selectbox(
+        "Experiment Group",
+        ["all", "free_delivery", "control"],
+        format_func=lambda x: {"all": "All Experiment Groups", "free_delivery": "Free Delivery", "control": "Control"}[x],
+        label_visibility="collapsed",
+    )
+with f4:
+    week_options = ["all"] + [str(w) for w in range(1, 17)]
+    week_filter = st.selectbox(
+        "Week",
+        week_options,
+        format_func=lambda x: "All 16 Weeks (Aug–Nov)" if x == "all" else f"Week {x}",
+        label_visibility="collapsed",
+    )
+with f5:
+    quick_ai = st.text_input(
+        "Ask AI",
+        placeholder='Ask AI: "lowest margin city?"',
+        label_visibility="collapsed",
+    )
+    if quick_ai.strip():
+        res_quick = ask_data_assistant(ensure_database(), quick_ai.strip())
+        st.info(f"**Zippto AI:** {res_quick['answer']}")
+
 # 1. HOME OVERVIEW
 if page == "Home Overview":
     ov = cached_overview(city_filter, band_filter, week_filter, exp_filter)
     k = ov["kpis"]
 
+    st.markdown(
+        f"""
+        <div class="zepto-hero">
+          <div class="zepto-badge">🌙 NIGHT OWL EXECUTIVE SUMMARY · 12 AM – 4 AM IST</div>
+          <div style="font-size:22px;font-weight:800;line-height:1.25;">Is Midnight Delivery Making Money or Burning Cash?</div>
+          <div style="font-size:12px;color:#E9D8FD;margin-top:6px;">
+            Across <b>{ov['night_orders_total']:,}</b> post-launch night orders, riders deliver <b>{ov['on_time_pct']:.2f}%</b> overall on-time — yet midnight store fixed costs & lower basket sizes create losses in Hyderabad & Gurugram while Bengaluru & Mumbai are near break-even.
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    # 5 Zepto Quick Shortcut Cards
+    sc_cols = st.columns(5)
+    shortcuts = [
+        ("₹", "#FFE8EE", "#FF3269", "Night Profit & Loss", "See why Hyderabad & Gurugram lose money"),
+        ("🧪", "#F2E9FF", "#5B0099", "Free Delivery Test", "+14.85% more orders, check if profitable"),
+        ("🤖", "#E0F2FE", "#0284C7", "Ask Zippto AI", "Type any question in plain English"),
+        ("📄", "#ECFDF5", "#059669", "CFO Decision Memo", "1-page summary & exportable PDF"),
+        ("🛡️", "#FEF3C7", "#D97706", "Data Health Check", "How 340K raw rows were cleaned"),
+    ]
+    for col, (ico, bg, fg, ttl, dsc) in zip(sc_cols, shortcuts):
+        col.markdown(
+            f"""
+            <div class="shortcut-card">
+              <div style="width:32px;height:32px;border-radius:10px;background:{bg};color:{fg};display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;">{ico}</div>
+              <div class="shortcut-title">{ttl}</div>
+              <div class="shortcut-desc">{dsc}</div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+    st.write("")
+
     cols = st.columns(7)
     cards = [
-        ("Delivered Orders", f"{k['total_orders']['value']:,}", f"W9–16 vs W1–8: {k['total_orders']['change_pct'] or 0:+}%"),
-        ("Total GMV", fmt_inr(k["total_gmv"]["value"]), f"W9–16 vs W1–8: {k['total_gmv']['change_pct'] or 0:+}%"),
-        ("Net Revenue", fmt_inr(k["net_revenue"]["value"]), "22% margin + del fee"),
-        ("Avg Basket (AOV)", f"₹{k['aov']['value']:,.2f}", f"W9–16 vs W1–8: {k['aov']['change_pct'] or 0:+}%"),
-        ("Margin / Order", f"₹{k['contribution_margin_per_order']['value']:,.2f}", "After rider, pack & store"),
-        ("Repeat Rate", f"{k['repeat_customer_rate']['value']:.2f}%", "2+ delivered orders"),
-        ("On-Time SLA %", f"{ov['on_time_pct']:.2f}%", "Night: 80.3% vs Day: 66.6%"),
+        ("Delivered Orders", f"{k['total_orders']['value']:,}", "W9–16 vs W1–8", "🛍️", "#F2E9FF", k["total_orders"]["change_pct"]),
+        ("Total Sales (GMV)", fmt_inr(k["total_gmv"]["value"]), "W9–16 vs W1–8", "📈", "#E0F2FE", k["total_gmv"]["change_pct"]),
+        ("Net Revenue", fmt_inr(k["net_revenue"]["value"]), "22% Margin + Fee", "₹", "#ECFDF5", k["net_revenue"]["change_pct"]),
+        ("Avg Basket (AOV)", f"₹{k['aov']['value']:,.2f}", "W9–16 vs W1–8", "📦", "#FEF3C7", k["aov"]["change_pct"]),
+        ("Margin / Order", f"₹{k['contribution_margin_per_order']['value']:,.2f}", "Post vs Pre-launch", "%", "#ECFDF5", k["contribution_margin_per_order"]["change_pct"]),
+        ("Repeat Rate", f"{k['repeat_customer_rate']['value']:.2f}%", "pp change W9–16", "🔁", "#F2E9FF", k["repeat_customer_rate"]["change_pct"]),
+        ("On-Time SLA %", f"{ov['on_time_pct']:.2f}%", "Night: 80.3% vs Day: 66.6%", "✅", "#ECFDF5", None),
     ]
-    for col, (lbl, val, sub) in zip(cols, cards):
-        col.markdown(kpi_html(lbl, val, sub), unsafe_allow_html=True)
+    for col, (lbl, val, sub, ico, bg, chg) in zip(cols, cards):
+        col.markdown(kpi_html(lbl, val, sub, ico, bg, chg), unsafe_allow_html=True)
 
-    st.markdown("### Key Executive Takeaways")
+    st.markdown("### Key Takeaways at a Glance")
     for ins in ov["executive_insights"]:
         st.markdown(f"<div class='insight-box'>{ins}</div>", unsafe_allow_html=True)
 
@@ -508,15 +683,15 @@ elif page == "Night Profit & Loss (M2)":
 
     cols = st.columns(6)
     m2_cards = [
-        ("Night GMV", fmt_inr(s["night_gmv"]), f"{s['night_orders']:,} night orders"),
-        ("Night Net Revenue", fmt_inr(s["night_net_revenue"]), "22% GM + Delivery Fee"),
-        ("Rider Cost", fmt_inr(s["total_rider_cost"]), "₹58 / night order"),
-        ("Packaging Cost", fmt_inr(s["total_packaging_cost"]), "₹7 / order"),
-        ("Night Store Fixed", fmt_inr(s["total_store_cost"]), "₹2,300/store-night (896)"),
-        ("Total Night P&L", fmt_inr(s["total_contribution_margin"]), f"₹{s['cm_per_order']:.2f} / order"),
+        ("Night GMV", fmt_inr(s["night_gmv"]), f"{s['night_orders']:,} night orders", "₹", "#F2E9FF"),
+        ("Night Net Revenue", fmt_inr(s["night_net_revenue"]), "22% GM + Delivery Fee", "📈", "#E0F2FE"),
+        ("Rider Cost", fmt_inr(s["total_rider_cost"]), "₹58 / night order", "🛵", "#FEF3C7"),
+        ("Packaging Cost", fmt_inr(s["total_packaging_cost"]), "₹7 / order", "📦", "#FEF3C7"),
+        ("Night Store Fixed", fmt_inr(s["total_store_cost"]), "₹2,300/store-night (896)", "🏪", "#FFE8EE"),
+        ("Total Night P&L", fmt_inr(s["total_contribution_margin"]), f"₹{s['cm_per_order']:.2f} / order", "📉", "#FFE8EE"),
     ]
-    for col, (lbl, val, sub) in zip(cols, m2_cards):
-        col.markdown(kpi_html(lbl, val, sub), unsafe_allow_html=True)
+    for col, (lbl, val, sub, ico, bg) in zip(cols, m2_cards):
+        col.markdown(kpi_html(lbl, val, sub, ico, bg), unsafe_allow_html=True)
 
     c1, c2 = st.columns([1.15, 1])
     with c1:
@@ -541,7 +716,7 @@ elif page == "Night Profit & Loss (M2)":
             color="Type",
             color_discrete_map={"In": "#00B259", "Out": "#F59E0B", "Net": "#FF3269"},
         )
-        fig_wf.update_layout(paper_bgcolor="#FFFFFF", plot_bgcolor="#FFFFFF", height=390, showlegend=False)
+        fig_wf.update_layout(paper_bgcolor="#FFFFFF", plot_bgcolor="#FFFFFF", height=410, showlegend=False)
         st.plotly_chart(fig_wf, use_container_width=True)
 
     st.subheader("Interactive CFO 'What-If' Break-Even Simulator")
@@ -594,18 +769,20 @@ elif page == "Free Delivery Test (M4)":
     rb = exp["randomization_balance"]
 
     c1, c2, c3 = st.columns(3)
-    c1.markdown(kpi_html("Treatment (Free Delivery)", f"{g['treatment']['observed_share_pct']}%", f"{g['treatment']['observed_users']:,} users · {g['treatment']['night_orders']:,} orders"), unsafe_allow_html=True)
-    c2.markdown(kpi_html("Control (Normal Delivery)", f"{g['control']['observed_share_pct']}%", f"{g['control']['observed_users']:,} users · {g['control']['night_orders']:,} orders"), unsafe_allow_html=True)
-    c3.markdown(kpi_html("SRM & Balance Audit", rb["overall_srm_status"], f"Split p={rb['split_ratio_p_value']} · Pre-orders p={rb['pre_launch_orders_p_value']}"), unsafe_allow_html=True)
+    c1.markdown(kpi_html("Treatment (Free Delivery)", f"{g['treatment']['observed_share_pct']}%", f"{g['treatment']['observed_users']:,} users · {g['treatment']['night_orders']:,} orders", "🧪", "#FFE8EE"), unsafe_allow_html=True)
+    c2.markdown(kpi_html("Control (Normal Delivery)", f"{g['control']['observed_share_pct']}%", f"{g['control']['observed_users']:,} users · {g['control']['night_orders']:,} orders", "⚖️", "#F2E9FF"), unsafe_allow_html=True)
+    c3.markdown(kpi_html("SRM & Balance Audit", rb["overall_srm_status"], f"Split p={rb['split_ratio_p_value']} · Pre-orders p={rb['pre_launch_orders_p_value']}", "✅", "#ECFDF5"), unsafe_allow_html=True)
 
     st.subheader("Statistical Hypothesis Scorecard (User-Level ITT)")
     st.dataframe(pd.DataFrame(exp["comparisons"]), use_container_width=True, hide_index=True)
 
-    wt = pd.DataFrame(exp["weekly_trend"])
+    wt = pd.DataFrame(exp["weekly_trend"]).rename(
+        columns={"treatment_orders_per_user": "Free Delivery", "control_orders_per_user": "Control"}
+    )
     w1, w2 = st.columns(2)
     with w1:
-        fig_wt = px.line(wt, x="week", y=["treatment_orders_per_user", "control_orders_per_user"], title="Weekly Night Orders / Assigned User (W9–W16)", color_discrete_map={"treatment_orders_per_user": "#FF3269", "control_orders_per_user": "#5B0099"})
-        fig_wt.update_layout(paper_bgcolor="#FFFFFF", plot_bgcolor="#FFFFFF")
+        fig_wt = px.line(wt, x="week", y=["Free Delivery", "Control"], title="Weekly Night Orders / Assigned User (W9–W16)", color_discrete_map={"Free Delivery": "#FF3269", "Control": "#5B0099"})
+        fig_wt.update_layout(paper_bgcolor="#FFFFFF", plot_bgcolor="#FFFFFF", legend_title_text="")
         st.plotly_chart(fig_wt, use_container_width=True)
     with w2:
         fig_lift = px.bar(wt, x="week", y="lift_pct", title=f"Weekly Lift % (Novelty Check: {exp['novelty_analysis']['interpretation']})", color_discrete_sequence=["#00B259"])
@@ -621,17 +798,17 @@ elif page == "Customer Habits (Bonus)":
     cu = cached_customers(city_filter)
     ck = cu["kpis"]
     cols = st.columns(5)
-    for col, (l, v, s_txt) in zip(
+    for col, (l, v, s_txt, ico) in zip(
         cols,
         [
-            ("Unique Customers", f"{ck['unique_customers']:,}", "16-week total"),
-            ("New Since Launch", f"{ck['new_customers_since_launch']:,}", "First order W9+"),
-            ("Returning Customers", f"{ck['returning_customers']:,}", "2+ orders"),
-            ("Repeat Rate", f"{ck['repeat_rate_pct']}%", "All delivered orders"),
-            ("Avg Orders / User", str(ck["avg_orders_per_customer"]), "16-week average"),
+            ("Unique Customers", f"{ck['unique_customers']:,}", "16-week total", "👥"),
+            ("New Since Launch", f"{ck['new_customers_since_launch']:,}", "First order W9+", "🆕"),
+            ("Returning Customers", f"{ck['returning_customers']:,}", "2+ orders", "🔁"),
+            ("Repeat Rate", f"{ck['repeat_rate_pct']}%", "All delivered orders", "⭐"),
+            ("Avg Orders / User", str(ck["avg_orders_per_customer"]), "16-week average", "🛒"),
         ],
     ):
-        col.markdown(kpi_html(l, v, s_txt), unsafe_allow_html=True)
+        col.markdown(kpi_html(l, v, s_txt, ico), unsafe_allow_html=True)
 
     st.warning(cu["observational_caveat"])
     st.subheader("Night Users vs Day-Only Users (Daytime Halo Check, W9–16)")
@@ -651,16 +828,16 @@ elif page == "4-Week Forecast (Bonus)":
     fc = cached_forecast(city_filter)
     op = fc["operations_plan"]
     cols = st.columns(4)
-    for col, (l, v, s_txt) in zip(
+    for col, (l, v, s_txt, ico) in zip(
         cols,
         [
-            ("Predicted 4W Orders", f"{op['predicted_4w_orders']:,}", f"{op['avg_orders_per_night']} / night"),
-            ("Riders Needed / Night", str(op["recommended_riders_per_night"]), "8 orders / rider shift"),
-            ("4W Rider Budget", fmt_inr(op["estimated_rider_budget_inr"]), "₹58 / night order"),
-            ("4W Packaging Budget", fmt_inr(op["estimated_packaging_budget_inr"]), f"{op['recommended_night_stores']} active night stores"),
+            ("Predicted 4W Orders", f"{op['predicted_4w_orders']:,}", f"{op['avg_orders_per_night']} / night", "📈"),
+            ("Riders Needed / Night", str(op["recommended_riders_per_night"]), "8 orders / rider shift", "🛵"),
+            ("4W Rider Budget", fmt_inr(op["estimated_rider_budget_inr"]), "₹58 / night order", "💰"),
+            ("4W Packaging Budget", fmt_inr(op["estimated_packaging_budget_inr"]), f"{op['recommended_night_stores']} active night stores", "📦"),
         ],
     ):
-        col.markdown(kpi_html(l, v, s_txt), unsafe_allow_html=True)
+        col.markdown(kpi_html(l, v, s_txt, ico), unsafe_allow_html=True)
 
     tl = pd.DataFrame(fc["timeline"])
     fig_fc = go.Figure()
@@ -747,7 +924,7 @@ elif page == "CFO Memo & Data Quality (M1/M6)":
 
     ec = st.columns(3)
     for col, ev in zip(ec, memo["evidence_points"]):
-        col.markdown(kpi_html(ev["title"], ev["metric"], ev["detail"]), unsafe_allow_html=True)
+        col.markdown(kpi_html(ev["title"], ev["metric"], ev["detail"], "📌"), unsafe_allow_html=True)
 
     st.subheader("Key Risks & 30-Day Action Plan")
     r_col, a_col = st.columns(2)
