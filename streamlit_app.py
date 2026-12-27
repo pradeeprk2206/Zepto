@@ -58,6 +58,40 @@ st.markdown(
     background-color: #FFFFFF;
     border-right: 1px solid #EAE3F5;
   }
+  /* Turn Streamlit sidebar radio into sleek Zepto pill buttons */
+  section[data-testid="stSidebar"] div[role="radiogroup"] {
+    gap: 4px;
+  }
+  section[data-testid="stSidebar"] div[role="radiogroup"] label {
+    width: 100%;
+    padding: 8px 12px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    transition: all 0.15s ease;
+    cursor: pointer;
+    margin: 0 !important;
+  }
+  section[data-testid="stSidebar"] div[role="radiogroup"] label:hover {
+    background-color: #F5F0FC;
+    color: #3B006A;
+  }
+  section[data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked) {
+    background-color: #FFF0F4;
+    border: 1px solid #FFC7D6;
+    box-shadow: 0 2px 6px rgba(255, 50, 105, 0.08);
+  }
+  section[data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked) p {
+    color: #FF3269 !important;
+    font-weight: 700 !important;
+  }
+  section[data-testid="stSidebar"] div[role="radiogroup"] label > div:first-child {
+    display: none !important;
+  }
+  section[data-testid="stSidebar"] div[role="radiogroup"] label p {
+    font-size: 13px !important;
+    font-weight: 600;
+    color: #4B3D63;
+  }
   .zepto-hero {
     background: linear-gradient(120deg, #34005E 0%, #4D008A 55%, #6B00B8 100%);
     color: white;
@@ -341,20 +375,19 @@ with st.sidebar:
         unsafe_allow_html=True,
     )
 
-    page = st.radio(
-        "Navigate",
-        [
-            "Home Overview",
-            "Night Profit & Loss (M2)",
-            "Orders & Demand",
-            "Free Delivery Test (M4)",
-            "Customer Habits (Bonus)",
-            "4-Week Forecast (Bonus)",
-            "Ask Zippto AI & M7",
-            "12 Business Questions (M3)",
-            "CFO Memo & Data Quality (M1/M6)",
-        ],
-    )
+    NAV_OPTIONS = [
+        "🏠  Home Overview",
+        "💰  Night Profit & Loss (M2)",
+        "🛍️  Orders & Demand",
+        "🧪  Free Delivery Test (M4)",
+        "👥  Customer Habits (Bonus)",
+        "📈  4-Week Forecast (Bonus)",
+        "🤖  Ask Zippto AI & M7",
+        "❓  12 Business Questions (M3)",
+        "📄  CFO Memo & Data Quality (M1/M6)",
+    ]
+    selected_nav = st.radio("Navigate", NAV_OPTIONS, label_visibility="collapsed")
+    page = selected_nav.split("  ", 1)[1]
 
     st.divider()
     st.subheader("Global Filters (M5)")
@@ -412,15 +445,22 @@ if page == "Home Overview":
         st.markdown(f"<div class='insight-box'>{ins}</div>", unsafe_allow_html=True)
 
     c1, c2 = st.columns(2)
-    df_wk = pd.DataFrame(ov["charts"]["weekly_trend"])
+    df_wk = pd.DataFrame(ov["charts"]["weekly_trend"]).rename(
+        columns={
+            "day_orders": "Daytime Orders",
+            "night_orders": "Night Owl Orders",
+            "gmv": "Gross GMV (₹)",
+            "net_revenue": "Net Revenue (₹)",
+        }
+    )
     with c1:
         fig_wk = px.bar(
             df_wk,
             x="week",
-            y=["day_orders", "night_orders"],
+            y=["Daytime Orders", "Night Owl Orders"],
             title="Weekly Orders Trend (Day vs Night Owl)",
-            labels={"week": "Week", "value": "Orders", "variable": "Order Band"},
-            color_discrete_map={"day_orders": "#C9B8E8", "night_orders": "#FF3269"},
+            labels={"week": "Week", "value": "Orders"},
+            color_discrete_map={"Daytime Orders": "#C9B8E8", "Night Owl Orders": "#FF3269"},
         )
         fig_wk.update_layout(paper_bgcolor="#FFFFFF", plot_bgcolor="#FFFFFF", height=360, legend_title_text="")
         st.plotly_chart(fig_wk, use_container_width=True)
@@ -429,10 +469,10 @@ if page == "Home Overview":
         fig_rev = px.area(
             df_wk,
             x="week",
-            y=["gmv", "net_revenue"],
+            y=["Gross GMV (₹)", "Net Revenue (₹)"],
             title="Gross GMV vs Net Revenue (16 Weeks)",
-            labels={"week": "Week", "value": "Amount (₹)", "variable": "Metric"},
-            color_discrete_map={"gmv": "#5B0099", "net_revenue": "#00B259"},
+            labels={"week": "Week", "value": "Amount (₹)"},
+            color_discrete_map={"Gross GMV (₹)": "#5B0099", "Net Revenue (₹)": "#00B259"},
         )
         fig_rev.update_layout(paper_bgcolor="#FFFFFF", plot_bgcolor="#FFFFFF", height=360, legend_title_text="")
         st.plotly_chart(fig_rev, use_container_width=True)
